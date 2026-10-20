@@ -5,8 +5,8 @@ Official Payplug payment plugin for [Sylius](https://sylius.com).
 It adds Payplug's payment methods to your shop's checkout and lets you refund them from the Sylius
 back office. Payplug builds and maintains it.
 
-> This page is the **overview** — what the plugin offers and what it needs. For the step-by-step
-> setup, see [Installation](Installation), then [Configuration](Configuration).
+> This page is the **overview** — what the plugin offers and what it needs. Each topic has its own
+> page; the [guide map](#guide-map) below tells you where to go.
 
 ## Requirements
 
@@ -31,43 +31,39 @@ back office. Payplug builds and maintains it.
 | Wero | **Wero by PayPlug** | EUR |
 
 The EUR-only methods require the **channel's base currency** to be EUR; Sylius refuses to save the
-payment method otherwise.
-
-What each method actually allows — currencies, minimum and maximum amounts, accepted billing
-countries — is read from your Payplug account at checkout, not configured here. A method your
-account does not cover is simply not offered to the shopper, and a cart outside its limits hides it
-for that order.
-
-## Card payment display modes
-
-The **Payplug** gateway offers the card form three ways. Pick one per payment method:
-
-| Mode | The shopper… | Notes |
-|---|---|---|
-| **Redirected** (default) | leaves for a Payplug-hosted page and comes back | Works in any currency |
-| **Integrated payment** | stays on your checkout, card fields embedded | EUR only; needs the feature enabled on your account |
-| **Hosted Fields** (beta) | stays on your checkout, fields hosted by Payplug | Needs an **Account ID** and a webhook receiver — see [Configuration](Configuration#hosted-fields-beta) |
+payment method otherwise. Options for each method are on [Payment methods](Payment-Methods).
 
 ## What the plugin also gives you
 
+- **Three card display modes** — redirected, integrated, or Hosted Fields (beta). See
+  [Payment methods](Payment-Methods#card-display-modes).
 - **One click** — shoppers save a card and reuse it, managed from their account area.
-- **Deferred capture** — authorize at checkout, capture when you ship. Requires a capture trigger
-  in your own code.
-- **Refunds** — full or partial, from the Sylius back office, through Sylius Refund Plugin.
-- **Multi-channel** — one payment method per channel, each connected to its own Payplug account.
-  See [Configuration](Configuration#running-several-channels).
+- **Deferred capture** — authorize at checkout, capture when you ship. See
+  [Deferred capture](Deferred-Capture).
+- **Refunds** — full or partial, from the Sylius back office, through Sylius Refund Plugin. See
+  [Refunds](Refunds).
+- **Multi-channel, multi-account** — one payment method per channel, each connected to its own
+  Payplug account. See [Multiple channels and accounts](Multiple-Channels-and-Accounts).
 
-## Getting started
+## Guide map
 
-1. **[Installation](Installation)** — require the package, run the migrations, apply the entity
-   traits, enable refunds.
-2. **[Configuration](Configuration)** — create a payment method, connect it to your Payplug
-   account, set the per-method options.
+| I want to… | Read |
+|---|---|
+| Install the plugin | [Installation](Installation) |
+| Create a payment method and connect my Payplug account | [Configuration](Configuration) |
+| Set the options of a given payment method | [Payment methods](Payment-Methods) |
+| Run several shops, countries or companies from one Sylius | [Multiple channels and accounts](Multiple-Channels-and-Accounts) |
+| Use Hosted Fields | [Hosted Fields](Hosted-Fields) |
+| Capture a payment later | [Deferred capture](Deferred-Capture) |
+| Refund an order | [Refunds](Refunds) |
+| Understand payment notifications, recover a lost one, read the logs | [Webhooks and logging](Webhooks-and-Logging) |
+| Work out why a method is missing or a payment is stuck | [Troubleshooting](Troubleshooting) |
 
 ## Getting help
 
 - Plugin bugs and questions: [GitHub issues](https://github.com/payplug/SyliusPayPlugPlugin/issues)
 - Your account, activating a payment method, or its limits: your Payplug account manager
+- Testing the plugin against a Payplug test environment: contact your Payplug account manager
 
 ## License
 

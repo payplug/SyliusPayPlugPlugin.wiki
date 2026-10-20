@@ -147,55 +147,6 @@ You are ready to [configure a payment method](Configuration).
 
 ---
 
-## Webhooks
-
-Payplug tells your shop when a payment or a refund changes state. A payment is not finished when
-the shopper comes back from Payplug — it is finished when that call arrives.
-
-**You normally configure nothing.** The plugin sends the callback URL with each payment, pointing
-at Sylius's own per-payment-method notify route (`/payment-methods/{code}`).
-
-The exception is **Hosted Fields**, which runs on Payplug's Unified API. Its notifications come
-from a receiver configured once per merchant in the Payplug Cockpit, and that receiver needs one
-fixed URL:
-
-```
-https://your-shop.example.com/payplug/v2/ipn
-```
-
-Ask your account manager to set it up if you enable Hosted Fields.
-
-> A third route, `/payplug/ipn`, still answers for merchants onboarded before the
-> per-payment-method notify mechanism existed. New installations do not need it.
-
-## When a notification is lost
-
-A deploy at the wrong moment, an outage, a shop briefly unreachable — and an order sits in `new`
-with the money taken. Reconcile against the Payplug API:
-
-```bash
-bin/console payplug:update-payment-state
-```
-
-Safe to run on a schedule.
-
-## Logging
-
-The plugin logs to its own Monolog channel, `payplug`. To capture it in production, add a handler
-in `config/packages/prod/monolog.yaml`:
-
-```yaml
-monolog:
-    handlers:
-        payplug:
-            level: debug
-            type: stream
-            path: "%kernel.logs_dir%/%kernel.environment%.log"
-            channels: [payplug]
-```
-
----
-
 ## Checklist
 
 - [ ] `composer require payplug/sylius-payplug-plugin` and the Flex recipe installed
@@ -204,5 +155,7 @@ monolog:
 - [ ] All three entity traits applied — `Customer`, `PaymentMethod`, `Payment`
 - [ ] Translations extracted, cache cleared
 - [ ] Shop reachable from the internet over HTTPS
-- [ ] `/payplug/v2/ipn` registered with Payplug, if you use Hosted Fields
-- [ ] `payplug` Monolog channel captured in production
+- [ ] `/payplug/v2/ipn` registered with Payplug, if you use [Hosted Fields](Hosted-Fields)
+- [ ] `payplug` Monolog channel captured in production — see [Webhooks and logging](Webhooks-and-Logging#logging)
+
+Next: [Configuration](Configuration).

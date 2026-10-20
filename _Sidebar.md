@@ -10,10 +10,21 @@
 
 ---
 
-**Guides**
+**Get started**
 * [Home](Home)
 * [Installation](Installation)
 * [Configuration](Configuration)
+
+**Guides**
+* [Payment methods](Payment-Methods)
+* [Multiple channels and accounts](Multiple-Channels-and-Accounts)
+* [Hosted Fields](Hosted-Fields)
+* [Deferred capture](Deferred-Capture)
+* [Refunds](Refunds)
+
+**Operate**
+* [Webhooks and logging](Webhooks-and-Logging)
+* [Troubleshooting](Troubleshooting)
 
 ---
 
