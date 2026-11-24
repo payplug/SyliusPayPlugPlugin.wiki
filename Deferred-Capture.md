@@ -10,6 +10,8 @@ order's payment state reads *authorized*, not *paid*).
 
 On the Payplug payment method, tick **Enable deferred capture**.
 
+![Enable deferred capture on the payment method](images/admin_deferred_capture_feature.png)
+
 Two flows exist, depending on the card display mode:
 
 | Display mode | Who triggers the capture | What can be captured |
@@ -105,9 +107,138 @@ lapses. Safe to run from a cron job.
 
 The plugin hooks the payment's `complete` transition, so completing an authorized payment captures
 it. Add your own trigger on the event that should release the money — for example order shipping.
-The repository's [authorized payment guide](https://github.com/payplug/SyliusPayPlugPlugin/blob/master/doc/authorized_payment.md)
-has ready-to-use examples for Symfony Workflow (the Sylius 2 default) and Winzou.
+
+> This callback is already added by the plugin:
+>
+> ```yaml
+> winzou_state_machine:
+>     sylius_payment:
+>         callbacks:
+>             before:
+>                 payplug_sylius_payplug_plugin_complete:
+>                     on: ["complete"]
+>                     do: ["@payplug_sylius_payplug_plugin.payment_processing.capture", "process"]
+>                     args: ["object"]
+> ```
+
+#### With Winzou State Machine
+
+For example, if you want to trigger the capture when an order is shipped, you can create a callback on the `sylius_order_shipping` state machine.
+
+File: `config/packages/winzou_state_machine.yaml`
+
+```yaml 
+winzou_state_machine:
+    sylius_order_shipping:
+        callbacks:
+            before:
+                app_ensure_capture_payment:
+                    on: ["ship"]
+                    do: ['@App\StateMachine\CaptureOrderProcessor', "process"]
+                    args: ["object"]
+```
+
+File : `src/StateMachine/CaptureOrderProcessor.php`
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\StateMachine;
+
+use SM\Factory\Factory;
+use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Component\Core\Model\PaymentInterface;
+use Sylius\Component\Payment\PaymentTransitions;
+use Symfony\Component\DependencyInjection\Attribute\Autoconfigure;
+
+#[Autoconfigure(public: true)] // make the service public to be callable by winzou_state_machine
+class CaptureOrderProcessor
+{
+    public function __construct(private Factory $stateMachineFactory) {}
+    
+    public function process(OrderInterface $order): void
+    {
+        $payment = $order->getLastPayment(PaymentInterface::STATE_AUTHORIZED);
+        if (null === $payment) {
+            // No payment in authorized state, nothing to do here
+            return;
+        }
+
+        $this->stateMachineFactory
+            ->get($payment, PaymentTransitions::GRAPH)
+            ->apply(PaymentTransitions::TRANSITION_COMPLETE);
+
+        if (PaymentInterface::STATE_COMPLETED !== $payment->getState()) {
+            throw new \LogicException('Oh no! Payment capture failed 💸');
+        }
+    }
+}
+```
+
+#### With Symfony Workflow (default in Sylius 2)
+
+If you are using Symfony Workflow, you can create a custom action to capture the payment, with a transition listener.
+
+File: `src/StateMachine/CaptureOrderProcessor.php`
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\StateMachine;
+
+use Sylius\Abstraction\StateMachine\StateMachineInterface;
+use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Component\Core\Model\PaymentInterface;
+use Sylius\Component\Core\OrderShippingTransitions;
+use Sylius\Component\Payment\PaymentTransitions;
+use Symfony\Component\Workflow\Attribute\AsTransitionListener;
+use Symfony\Component\Workflow\Event\TransitionEvent;
+
+final class CaptureOrderProcessor
+{
+    public function __construct(private StateMachineInterface $stateMachine)
+    {
+    }
+
+    #[AsTransitionListener(
+        workflow: OrderShippingTransitions::GRAPH,
+        transition: OrderShippingTransitions::TRANSITION_SHIP,
+    )]
+    public function onShip(TransitionEvent $event): void
+    {
+        $order = $event->getSubject();
+        if (!$order instanceof OrderInterface) {
+            throw new \LogicException('Expected an instance of OrderInterface');
+        }
+
+        $payment = $order->getLastPayment(PaymentInterface::STATE_AUTHORIZED);
+        if (null === $payment) {
+            // No payment in authorized state, nothing to do here
+            return;
+        }
+
+        $this->stateMachine->apply($payment, PaymentTransitions::GRAPH, PaymentTransitions::TRANSITION_COMPLETE);
+        if (PaymentInterface::STATE_COMPLETED !== $payment->getState()) {
+            throw new \LogicException('Oh no! Payment capture failed 💸');
+        }
+    }
+}
+```
 
 The same `complete` transition also drives the Hosted Fields flow: applied by the command or your
 own listener, it captures the whole remaining amount first, and if that capture is refused the
 transition is aborted and the payment stays `authorized`.
+
+---
+
+## Notifications and operations performed outside Sylius
+
+The webhook confirming each capture or cancellation is matched to the operation Sylius triggered. If
+Payplug later reports that an operation accepted earlier did **not** go through, it is flagged as
+failed in the payment details (the remaining amount counts it back in) and a `critical` entry is
+written to the `payplug` log channel so that the payment can be reconciled manually. See
+[Webhooks and logging](Webhooks-and-Logging).

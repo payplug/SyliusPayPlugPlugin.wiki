@@ -48,6 +48,10 @@ amount range:
 The values are in EUR and can only tighten your account's limits, never widen them — the form
 rejects a range outside what Payplug authorizes.
 
+Scalapay also has an installment **widget** for the product page, the cart and the checkout: see
+[Scalapay widget](Scalapay-Widget). How Bancontact, Wero and Scalapay are filtered by amount and
+billing country is described on [PPRO display eligibility](PPRO-Display-Eligibility).
+
 ## Bancontact, Apple Pay, American Express, Wero
 
 No options beyond **LIVE Mode**. All four are EUR only.

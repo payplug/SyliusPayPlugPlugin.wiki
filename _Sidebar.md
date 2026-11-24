@@ -20,7 +20,13 @@
 * [Multiple channels and accounts](Multiple-Channels-and-Accounts)
 * [Hosted Fields](Hosted-Fields)
 * [Deferred capture](Deferred-Capture)
+* [PPRO display eligibility](PPRO-Display-Eligibility)
+* [Scalapay widget](Scalapay-Widget)
 * [Refunds](Refunds)
+
+**Customize**
+* [Oney: require a mobile phone number](Oney-Enhancement)
+* [Development (assets)](Development)
 
 **Operate**
 * [Webhooks and logging](Webhooks-and-Logging)
