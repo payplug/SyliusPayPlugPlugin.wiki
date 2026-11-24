@@ -70,11 +70,15 @@ example the authorization has expired, the amount exceeds what remains, partial 
 enabled on the contract, the customer's bank refused, or another operation is already in progress on
 this payment.
 
-A form submitted twice (double click, back and resubmit) is refused as *stale*.
+A form submitted twice (double click, back and resubmit) is refused as *stale*: each form carries the
+state it was built against, and operations on a same payment are serialized. The operation is saved
+before that serialization lock is released, so a second request can never see the state from before
+it.
 
 If Payplug accepted the operation but Sylius failed to save it, the admin says the operation **may
 have been performed** and asks you to check the payment in the Payplug portal before retrying.
-Retrying blindly would capture twice.
+Retrying blindly would capture twice. A `critical` entry is also written to the log, which is what
+to use to reconcile the payment.
 
 ### Partial amounts and Sylius
 

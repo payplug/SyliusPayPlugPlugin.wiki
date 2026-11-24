@@ -1,5 +1,10 @@
 # Scalapay widget
 
+> [!NOTE]
+> **Not released yet — planned for version 2.4.0.** This page describes the Scalapay widget, which is not in release 2.3.0 or earlier.
+> See the *Unreleased* section of the
+> [CHANGELOG](https://github.com/payplug/SyliusPayPlugPlugin/blob/develop/CHANGELOG.md).
+
 The Scalapay widget shows the customer the Scalapay installment plans for the price on the page. It
 is served by Scalapay (widget v5) and displayed as provided: the plugin adds no text, style or script
 around it.
@@ -18,7 +23,8 @@ All the following must hold:
 - PayPlug returned a Scalapay merchant token for the account, in the mode (TEST or LIVE) the payment
   method is in. The token is stored with the PayPlug limits of the method (see
   [PPRO display eligibility](PPRO-Display-Eligibility)): nothing is entered by the merchant and
-  PayPlug is not called when a page is displayed;
+  PayPlug is not called when a page is displayed. When PayPlug returns no usable token, the widget is
+  not shown and a warning is logged on the `payplug` channel at each refresh of the limits;
 - the page is turned on in the **Scalapay widget** block of the Scalapay payment method page (the
   widget is off on every page until the merchant turns it on);
 - the channel base currency is the euro and prices are displayed in euros;
