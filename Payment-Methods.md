@@ -69,6 +69,19 @@ No options beyond **LIVE Mode**. Both are EUR only.
 
 ---
 
+## Checkout changes in 2.4.0
+
+2.4.0 changes how a few checkout routes behave. Nothing to configure; this matters if your theme
+overrides a template or script, or if you call these routes yourself (see [Upgrading](Upgrading)).
+
+| Where | What changed |
+|---|---|
+| **Apple Pay** — `prepare`, `confirm`, `cancel` routes | POST only: any other method gets a `405` with `Allow: POST` and changes nothing. The routes identify the order by its token (`tokenValue`), not its id, and refuse an order that is already paid. A failed payment no longer sends the error message to the browser. |
+| **Card, integrated payment** — initialisation route | POST only, with a token given by the page to the script (`_csrf_token` in the body). It refuses a payment method that is disabled or belongs to another channel, an order already paid and a payment that can no longer be paid. A failed attempt shows an error message and the shopper can retry without reloading. |
+| **Oney** — missing-information popin | Answers only for the visitor's own order: a logged-in visitor gets `403`, an anonymous one is sent to the login page. An email already used by another customer with an account is refused with an error on the field (`422`), case ignored. |
+
+---
+
 ## What the shopper actually sees
 
 A configured payment method is not automatically offered. What each method allows — currencies,

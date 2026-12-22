@@ -54,6 +54,32 @@ The notification from Payplug did not arrive or was not processed.
 - Is the payment method still connected? A disconnected method cannot refund. See
   [Refunds](Refunds).
 
+## Integrated Payment fails or shows an error
+
+Since 2.4.0 the initialisation answers with a JSON status, and the shopper sees an error message
+instead of an endless loader:
+
+| Status | `error` | Meaning |
+|---|---|---|
+| 403 | `invalid_csrf_token` | The token the page gives to the script is missing, expired or belongs to another order. On a custom theme, the template or script override does not send it — see [Upgrading](Upgrading). |
+| 405 | | The route was called with GET. It accepts POST only. |
+| 409 | `order_already_paid` | The order is already paid. |
+| 409 | `payment_not_payable` | The last payment is no longer new, or its Payplug payment is already paid or authorized. |
+| 503 | `payment_status_unavailable` | Payplug could not tell the status of the existing payment. Retry. |
+
+Nothing is created at Payplug and nothing is changed on any of these.
+
+## Apple Pay returns 405
+
+The Apple Pay routes accept POST only since 2.4.0. A script, theme or monitor calling them with GET
+must switch to POST — and a monitor should not call them at all, as they change the order.
+
+## The Oney popin shows an error
+
+Since 2.4.0 the missing-information popin answers only for the visitor's own order: a `403` means the
+logged-in visitor does not own it, and an anonymous visitor is sent to the login page. A `422` on the
+email field means that email belongs to another customer with an account.
+
 ## A deferred payment cannot be captured
 
 See [When Payplug refuses](Deferred-Capture#when-payplug-refuses): the authorization may have

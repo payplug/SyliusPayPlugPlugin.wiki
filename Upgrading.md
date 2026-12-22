@@ -39,8 +39,29 @@ and the [CHANGELOG](https://github.com/payplug/SyliusPayPlugPlugin/blob/develop/
 6. **Test environments**: set `PAYPLUG_HOSTED_FIELDS_SDK_URL` and `PAYPLUG_OAUTH_BASE_URL` to your
    platform's addresses. They default to production. See [Hosted Fields](Hosted-Fields#sdk-url-and-testing).
 
+7. **If your theme overrides a checkout template or script**, check these three, which changed in 2.4.0
+   (details in [Checkout changes](Payment-Methods#checkout-changes-in-240)):
+   - `shop/integrated/index.html.twig` and `integrated-payment_controller.js` (Integrated Payment):
+     the initialisation now needs a token that the template gives to the script. Until your override
+     sends it, card payment on that theme fails with a 403.
+   - `shop/select_payment/_apple_pay.html.twig` (Apple Pay): the routes take the order token
+     (`{'tokenValue': order.tokenValue}`) instead of its id, or the page fails to render.
+   - `shop/select_payment/_oney.html.twig` (Oney): pass
+     `errorMessage: 'sylius.ui.unexpected_error_occurred'|trans` to the `oney-payment` controller, and
+     translate `payplug_sylius_payplug_plugin.form.complete_info.email_unavailable` in any locale other
+     than en, fr and it.
+
+   The exact snippets are in [UPGRADE.md](https://github.com/payplug/SyliusPayPlugPlugin/blob/master/UPGRADE.md).
+
 ### Behaviour changes to know about
 
+- **The Apple Pay routes accept POST only.** A GET (a script, a monitor, a bookmarked URL) now gets a
+  405 and changes nothing. The plugin's own script already uses POST.
+- **The Integrated Payment initialisation accepts POST only** and refuses an order that is already
+  paid or whose payment can no longer be paid (403 / 409 / 503, see
+  [Troubleshooting](Troubleshooting#integrated-payment-fails-or-shows-an-error)).
+- **The Oney missing-information popin only answers for the visitor's own order**, and refuses an email
+  already used by another customer with an account.
 - **Oney refunds** follow the Payplug API refund window instead of a fixed 48 hours — see
   [Refunds](Refunds).
 - **Several gateways of one type** may now be enabled, as long as their channels do not overlap — see

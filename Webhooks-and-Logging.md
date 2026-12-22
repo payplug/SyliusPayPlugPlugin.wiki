@@ -50,6 +50,8 @@ monolog:
             channels: [payplug]
 ```
 
+A failed Apple Pay session logs its cause (since 2.4.0).
+
 Entries at `critical` level deserve attention: they mark situations that may need a manual
 reconciliation, such as a [deferred capture](Deferred-Capture) that Payplug accepted but Sylius could
 not record.
