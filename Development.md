@@ -1,34 +1,43 @@
 # Development
 
+For contributors to the plugin. Merchants installing it do not need this page.
+
 ## Assets
 
-For the sake of quickness, the usage of a tool like [Parcel](https://github.com/parcel-bundler/parcel/tree/1.x) shows that its efficiency is indeed undeniable.
-So, if you want to edit assets (js, scss, ...) you'll likely go into `assets` and run `yarn install`.
-Then, you'll find a list of commands inside `package.json` which are :
+The front-end code lives in `assets/` and is delivered as [Symfony UX](https://symfony.com/bundles/StimulusBundle/current/index.html)
+Stimulus controllers, declared in `assets/package.json` and `assets/controllers.json`:
+
+| Folder | Content |
+|---|---|
+| `assets/shop/controllers/` | Checkout controllers: Oney, integrated payment, Hosted Fields, Apple Pay, payment logos |
+| `assets/shop/dist/` | The stylesheets the shop controllers import |
+| `assets/admin/controllers/` | Admin controllers, such as the live validation of the [PPRO eligibility](PPRO-Display-Eligibility) form |
+
+The plugin no longer has its own bundler: the controllers are compiled by the application's own
+asset pipeline (Webpack Encore or Symfony AssetMapper). After changing a controller, rebuild the
+application's assets.
+
+If your application lists the plugin's controllers in its own `assets/admin/controllers.json`, a new
+controller must be added there, or it never runs.
+
+### Tests
 
 ```bash
-$ (cd assets && yarn build)
-``` 
+(cd assets && yarn test)
+```
 
-Or, if you prefer the dev mode; a `watch` command that compile in real time, then run:
+Runs the Node tests of the admin controllers (`node --test`).
 
-```bash
-$ (cd src/Resources/dev && yarn dev)
-``` 
-
-You can add any resources as far as Parcel can go,
-but those have to be located in `/pages` otherwise they won't be compiled.
-
-Assets can be found in `public/assets/oney` so you'll have to install them in your application by running:
+### Installing the assets
 
 ```bash
-$ bin/console assets:install --symlink
-# or
-$ bin/console sylius:theme:assets:install --symlink # e.g if bootstrapTheme is enabled 
-``` 
+bin/console assets:install --symlink
+# or, with a theme
+bin/console sylius:theme:assets:install --symlink
+```
 
 To make it fully compatible with [Sylius Bootstrap Theme](https://github.com/Sylius/BootstrapTheme),
-some lines have to be added to the main entrypoint (such as `app.js`) of the theme:
+add these lines to the theme's main entrypoint (such as `app.js`):
 
 ```js
 const $ = require('jquery');

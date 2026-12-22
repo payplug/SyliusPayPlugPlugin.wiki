@@ -19,7 +19,7 @@ money back through Payplug.
 |---|---|
 | Full or partial | Both are supported |
 | Minimum amount | **€0.10** per refund request |
-| Oney | A payment can only be refunded **48 hours** after the last transaction on it |
+| Oney | Refunded as soon as the Payplug API reports the payment as refundable. Outside that window the back office states the date and time from which the refund is possible, or at which the refund period ended. *(From 2.4.0; before, a fixed 48 hours after the last transaction.)* |
 | Hosted Fields | A payment that Payplug created without a payment reference is refused with a clear message in the back office, and nothing is sent to Payplug |
 | Deferred capture | Cancel *before* capturing; once part is captured, refund the captured part — see [Deferred capture](Deferred-Capture) |
 

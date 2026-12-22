@@ -46,7 +46,9 @@ The notification from Payplug did not arrive or was not processed.
 - Is the gateway listed in `sylius_refund.supported_gateways`?
   ([Installation, step 4](Installation#4-declare-payplug-as-a-refundable-gateway))
 - Is the amount at least **€0.10**?
-- **Oney**: has the 48-hour wait elapsed since the last transaction on the payment?
+- **Oney**: is the payment inside its refund window? The back-office message gives the date and time
+  from which it can be refunded, or at which the period ended. (Before 2.4.0: has 48 hours elapsed
+  since the last transaction?)
 - **Hosted Fields**: the back office states when Payplug created the payment without a payment
   reference; nothing is sent to Payplug.
 - Is the payment method still connected? A disconnected method cannot refund. See

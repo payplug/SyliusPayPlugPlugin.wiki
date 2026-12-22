@@ -36,25 +36,36 @@ Oney shows the shopper a simulated payment schedule at checkout. Two limits appl
 amount range:
 
 - a cart of **999 items or more** cannot be paid with Oney;
-- a payment can only be **refunded 48 hours** after the last transaction on it. See
-  [Refunds](Refunds).
+- a payment can be **refunded** only inside the window PayPlug reports for it (from 2.4.0; before,
+  a fixed 48 hours after the last transaction). See [Refunds](Refunds).
 
 ## Scalapay by PayPlug
 
 | Option | What it does |
 |---|---|
-| **Minimum amount** / **Maximum amount** | Narrows the range Scalapay is offered in. Leave empty to use the limits authorized by Payplug. |
+| **Cart amount** — minimum / maximum | Narrows the range Scalapay is offered in. Leave empty to use the limits authorized by Payplug. |
+| **Billing countries** | Narrows the countries Scalapay is offered for, among those Payplug allows. |
 
 The values are in EUR and can only tighten your account's limits, never widen them — the form
-rejects a range outside what Payplug authorizes.
+rejects a range outside what Payplug authorizes. (Before 2.4.0 only the minimum and maximum amount
+existed, as Scalapay-only fields.)
 
 Scalapay also has an installment **widget** for the product page, the cart and the checkout: see
 [Scalapay widget](Scalapay-Widget). How Bancontact, Wero and Scalapay are filtered by amount and
 billing country is described on [PPRO display eligibility](PPRO-Display-Eligibility).
 
-## Bancontact, Apple Pay, American Express, Wero
+## Bancontact and Wero
 
-No options beyond **LIVE Mode**. All four are EUR only.
+| Option | What it does |
+|---|---|
+| **Cart amount** — minimum / maximum | Narrows the range the method is offered in, in EUR, inside the PayPlug limits. Leave empty to use the PayPlug limits. |
+| **Billing countries** | Narrows the countries the method is offered for, among those PayPlug allows. At least one must stay selected. |
+
+Available from 2.4.0 — see [PPRO display eligibility](PPRO-Display-Eligibility). Both are EUR only.
+
+## Apple Pay, American Express
+
+No options beyond **LIVE Mode**. Both are EUR only.
 
 ---
 
@@ -66,7 +77,7 @@ checkout, not configured here. The plugin hides a method when:
 
 - the order's **currency** is not one your account advertises for that method;
 - the order **total** falls outside the minimum or maximum your account sets for that currency
-  (or, for Scalapay, outside the range you configured above);
+  (or, for Bancontact, Wero and Scalapay, outside the range you configured above);
 - the **billing country** is not among those the method accepts.
 
 So a method that disappears for one cart and appears for another is usually working as intended. If

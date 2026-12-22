@@ -50,6 +50,7 @@ payment method otherwise. Options for each method are on [Payment methods](Payme
 | I want to… | Read |
 |---|---|
 | Install the plugin | [Installation](Installation) |
+| Upgrade to a new version | [Upgrading](Upgrading) |
 | Create a payment method and connect my Payplug account | [Configuration](Configuration) |
 | Set the options of a given payment method | [Payment methods](Payment-Methods) |
 | Run several shops, countries or companies from one Sylius | [Multiple channels and accounts](Multiple-Channels-and-Accounts) |

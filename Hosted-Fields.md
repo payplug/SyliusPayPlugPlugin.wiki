@@ -39,6 +39,17 @@ explanatory banner ([When something is misconfigured](Configuration#when-somethi
 - Pay with a saved card.
 - Choose the **network** when their card is co-branded and supports two.
 
+### The card form (from 2.4.0)
+
+- A **cardholder name** field sits above the card number (5 to 45 characters). It is checked in the
+  browser and again on the server, and sent to Payplug as the card's full name.
+- The **network selector** is shown inside the card number field. For a co-branded card each network
+  is displayed side by side, the preselected one carries a checkmark, and the shopper switches with
+  one click.
+- Each field gets a green border when valid, and a red border with a message under it when invalid.
+- Only **CB, VISA and MASTERCARD** are accepted. A submission failing the server checks sends the
+  shopper back to the payment step with an error message, before anything is stored.
+
 ## Deferred capture
 
 Hosted Fields supports deferred capture, with full control from the order screen: capture in full,

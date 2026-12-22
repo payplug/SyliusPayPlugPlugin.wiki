@@ -13,6 +13,7 @@
 **Get started**
 * [Home](Home)
 * [Installation](Installation)
+* [Upgrading](Upgrading)
 * [Configuration](Configuration)
 
 **Guides**
