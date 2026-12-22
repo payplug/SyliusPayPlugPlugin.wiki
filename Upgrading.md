@@ -1,11 +1,11 @@
 # Upgrading
 
 What to do when moving to a new version. The full list, including changes for developers who extend
-the plugin, is in [UPGRADE.md](https://github.com/payplug/SyliusPayPlugPlugin/blob/develop/UPGRADE.md)
-and the [CHANGELOG](https://github.com/payplug/SyliusPayPlugPlugin/blob/develop/CHANGELOG.md).
+the plugin, is in [UPGRADE.md](https://github.com/payplug/SyliusPayPlugPlugin/blob/master/UPGRADE.md)
+and the [CHANGELOG](https://github.com/payplug/SyliusPayPlugPlugin/blob/master/CHANGELOG.md).
 
 > [!NOTE]
-> **Not released yet — planned for version 2.4.0.** The steps below apply when upgrading to 2.4.0.
+> **Version 2.4.0 is released.** The steps below apply when upgrading to 2.4.0.
 
 ## To 2.4.0
 

@@ -1,9 +1,8 @@
 # Scalapay widget
 
 > [!NOTE]
-> **Not released yet — planned for version 2.4.0.** This page describes the Scalapay widget, which is not in release 2.3.0 or earlier.
-> See the *Unreleased* section of the
-> [CHANGELOG](https://github.com/payplug/SyliusPayPlugPlugin/blob/develop/CHANGELOG.md).
+> **Available from version 2.4.0.** This page describes the Scalapay widget, which is not in release 2.3.0 or earlier.
+> See the [CHANGELOG](https://github.com/payplug/SyliusPayPlugPlugin/blob/master/CHANGELOG.md).
 
 The Scalapay widget shows the customer the Scalapay installment plans for the price on the page. It
 is served by Scalapay (widget v5) and displayed as provided: the plugin adds no text, style or script
